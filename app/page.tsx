@@ -5,6 +5,7 @@ import Avatar from "@/components/Avatar";
 import ControlPanel from "@/components/ControlPanel";
 import TranscriptArea from "@/components/TranscriptArea";
 import Toolbar from "@/components/Toolbar";
+import GrammarSuggestion from "@/components/GrammarSuggestion";
 
 export default function Home() {
   const {
@@ -25,6 +26,14 @@ export default function Home() {
     handleDownload,
     handlePlayTTS,
     textareaRef,
+    // Grammar correction
+    isCorrecting,
+    loadingProgress,
+    correctedText,
+    originalText,
+    checkGrammar,
+    acceptCorrection,
+    discardCorrection,
   } = useSpeech();
 
   return (
@@ -100,16 +109,29 @@ export default function Home() {
             setTranscript={setTranscript}
           />
 
+          {/* Grammar Suggestion Panel */}
+          <GrammarSuggestion
+            originalText={originalText}
+            correctedText={correctedText}
+            isCorrecting={isCorrecting}
+            loadingProgress={loadingProgress}
+            onAccept={acceptCorrection}
+            onDiscard={discardCorrection}
+          />
+
           {/* Bottom Toolbar */}
           <Toolbar
             transcript={transcript}
             interimTranscript={interimTranscript}
             isPlayingText={isPlayingText}
             copied={copied}
+            isCorrecting={isCorrecting}
+            isListening={isListening}
             handlePlayTTS={handlePlayTTS}
             handleCopy={handleCopy}
             handleDownload={handleDownload}
             handleClear={handleClear}
+            checkGrammar={checkGrammar}
           />
         </div>
       </div>
