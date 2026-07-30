@@ -21,6 +21,7 @@ export default function Avatar({ isListening }: AvatarProps) {
             src="/avatar.png"
             alt="Voice Assistant Avatar"
             fill
+            sizes="128px"
             className="object-cover object-center pointer-events-none"
             priority
           />

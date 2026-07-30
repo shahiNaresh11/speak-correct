@@ -206,6 +206,11 @@ export function useSpeech() {
       // User just stopped speaking
       const textToCheck = transcriptRef.current;
       if (textToCheck && textToCheck.trim().length > 0) {
+        // Only run grammar check if the language is English
+        if (!languageRef.current.startsWith("en")) {
+          prevListeningRef.current = isListening;
+          return;
+        }
         // Small delay to let final transcript settle
         const timer = setTimeout(() => {
           setCorrectedText(null);
@@ -214,6 +219,7 @@ export function useSpeech() {
           workerRef.current?.postMessage({
             action: "correct",
             text: transcriptRef.current.trim(),
+            apiUrl: process.env.NEXT_PUBLIC_API_URL,
           });
         }, 500);
         prevListeningRef.current = isListening;
@@ -310,6 +316,12 @@ export function useSpeech() {
     const textToCheck = transcript || interimTranscript;
     if (!textToCheck.trim()) return;
 
+    // Verify language is English before sending
+    if (!language.startsWith("en")) {
+      setError("Grammar correction is currently only supported for English.");
+      return;
+    }
+
     setError(null);
     setCorrectedText(null);
     setOriginalText(null);
@@ -318,6 +330,7 @@ export function useSpeech() {
     workerRef.current?.postMessage({
       action: "correct",
       text: textToCheck.trim(),
+      apiUrl: process.env.NEXT_PUBLIC_API_URL,
     });
   };
 
